@@ -7,11 +7,16 @@ type Member_Practice struct {
 	Name  string
 	Email string
 }
-
-type Shelf struct{ titles []string }
-
-func (s Shelf) Add(t string) { s.titles = append(s.titles, t) }
-
+type Book struct {
+	Title string
+	Year  int
+} //from task 4 basic
+type Shelf struct {
+	titles []string
+} //from task 1 intermediate
+func (s Shelf) Add(t string) {
+	s.titles = append(s.titles, t)
+}
 func main() {
 	//Practice
 	//Basic: input
@@ -19,11 +24,11 @@ func main() {
 	fmt.Printf("%+v\n", Member_Practice{ID: 0, Name: "Asya", Email: "asya112@gmail.com"})
 	fmt.Printf("%+v\n", m)
 	//predict
-	s := make([]int, 0, 3)                                      //starts from 0 to 2
-	s = append(s, 1, 2)                                         //adding s, 1, and 2
-	t := append(s, 3)                                           // adding new s, 3
-	u := append(t, 4)                                           // adding t, 4
-	fmt.Println(len(s), cap(s), len(t), cap(t), len(u), cap(u)) // will get length and capacity of s, t, and u
+	s := make([]int, 0, 3)                                      // length 0, capacity 3
+	s = append(s, 1, 2)                                         // add two numbers: len 2, cap 3
+	t := append(s, 3)                                           // fits into the capacity: same array
+	u := append(t, 4)                                           // no room left: Go allocates a bigger array
+	fmt.Println(len(s), cap(s), len(t), cap(t), len(u), cap(u)) //2, 3, 2, 5, 2, 6
 	//score
 	scores := map[string]int{"aigerim": 0, "daniyar": 85}
 	names := []string{"aigerim", "daniyar", "timur"}
@@ -37,10 +42,23 @@ func main() {
 			fmt.Printf("%s: score %d\n", name, score)
 		}
 	}
+	//book counted by year
+	books := []Book{
+		{Title: "Book A", Year: 2021},
+		{Title: "Book B", Year: 2022},
+		{Title: "Book C", Year: 2022},
+		{Title: "Book D", Year: 2023},
+	} //inputs
+	booksPerYear := make(map[int]int) //finding year by map int int
+	for _, book := range books {
+		booksPerYear[book.Year]++
+	}
+	// Print how many books are from 2022
+	fmt.Println(booksPerYear[2022])
 	//Intermediate: fix bug
 	sh := Shelf{}
 	sh.Add("Go")
-	fmt.Println(len(sh.titles))
+	fmt.Println(len(sh.titles)) //the main bug is that it doesn't added to shelf hence it shows zero
 	//Group by author
 
 	//Predict sharing
@@ -58,5 +76,4 @@ func main() {
 
 	//A second implementation
 	//Assignment
-	fmt.Println(output())
 }
