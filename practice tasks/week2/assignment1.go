@@ -12,7 +12,8 @@ type Registry struct {
 	int
 }
 
-func main() {
+func output() {
 	m_a := Member_Assignment{ID: 0, Name: "Kirill", Email: "kirya@gmail.com"}
 	fmt.Printf("%+v\n", m_a)
+
 }
