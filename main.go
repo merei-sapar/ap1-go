@@ -17,24 +17,6 @@ func divide(a, b int) (int, error) {
 	return a / b, nil
 }
 
-// loop function
-func for_loop() {
-	for i := 0; i < 3; i++ {
-		fmt.Println(i)
-	}
-	n := 1
-	for n < 100 {
-		n *= 2
-		fmt.Println(n)
-	}
-	for i, d := range []int{7, 0, -3} {
-		fmt.Println(i, d)
-	}
-	for i := range 3 {
-		fmt.Println(i)
-	}
-}
-
 // main function(inputting results)
 func main() {
 	//go print
@@ -52,8 +34,20 @@ func main() {
 	fmt.Println("body")
 
 	//for loop
-	fmt.Println(for_loop)
-
+	for i := 0; i < 3; i++ {
+		fmt.Println(i)
+	}
+	n := 1
+	for n < 100 {
+		n *= 2
+		fmt.Println(n)
+	}
+	for i, d := range []int{7, 0, -3} {
+		fmt.Println(i, d)
+	}
+	for i := range 3 {
+		fmt.Println(i)
+	}
 	//inputting loanapp/loan and implementing code
 	defer fmt.Println("done (deferred 1)")
 	defer fmt.Println("closing report (deferred 2)")

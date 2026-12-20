@@ -58,5 +58,5 @@ func main() {
 
 	//A second implementation
 	//Assignment
-
+	fmt.Println(output())
 }
