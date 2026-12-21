@@ -2,7 +2,6 @@ package main
 
 import (
 	"errors"
-	"fmt"
 )
 
 // rating func with float64
@@ -26,23 +25,4 @@ func Discount(age int) (int, error) {
 	default:
 		return 30, nil
 	}
-}
-
-func main() {
-	//ValidateRating assignment output
-	fmt.Println(ValidateRating(4.2))
-	fmt.Println(ValidateRating(6.2))
-
-	//Discount assignment output
-	fmt.Println(Discount(14))
-	fmt.Println(Discount(-9))
-	fmt.Println(Discount(66))
-	fmt.Println(Discount(35))
-
-	//predicting code from assignment (it will output start 2, 1, 0
-	//because defer will reverse order, and because i starts with 0)
-	for i := 0; i < 3; i++ {
-		defer fmt.Print(i, " ")
-	}
-	fmt.Print("start ")
 }
